@@ -1,0 +1,135 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-add-a-content-hierarchy-of-class-5-10-subject-chapter-and-organize-uploaded-documents-under-chapters-for-browsing-instead-of-the-current-single-flat-category-list",
+      "featureTitle": "Add a content hierarchy of Class (5–10) → Subject → Chapter, and organize uploaded documents under chapters for browsing (instead of the current single flat category list).",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/BrandHeader.tsx",
+        "frontend/src/hooks/useQueries.ts",
+        "frontend/src/pages/BrowseChaptersPage.tsx",
+        "frontend/src/pages/BrowseClassesPage.tsx",
+        "frontend/src/pages/BrowseSubjectsPage.tsx",
+        "frontend/src/pages/CategoriesPage.tsx",
+        "frontend/src/pages/CategoryDetailPage.tsx",
+        "frontend/src/pages/ChapterDocumentsPage.tsx"
+      ],
+      "components": [
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "authorization@4.0.0"
+      ],
+      "testIds": [
+        "REQ-11"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-an-owner-only-admin-dashboard-experience-gated-by-internet-identity-allowing-the-owner-to-create-manage-class-subject-chapter-metadata-and-upload-manage-documents-including-selecting-class-subject-chapter-title-file",
+      "featureTitle": "Implement an owner-only admin/dashboard experience gated by Internet Identity, allowing the owner to create/manage Class/Subject/Chapter metadata and upload/manage documents (including selecting class/subject/chapter/title/file).",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/BrandHeader.tsx",
+        "frontend/src/components/auth/LoginButton.tsx",
+        "frontend/src/hooks/useAdminGuard.ts",
+        "frontend/src/hooks/useQueries.ts",
+        "frontend/src/pages/CategoryManagementPage.tsx",
+        "frontend/src/pages/UploadPdfPage.tsx",
+        "frontend/src/pages/admin/AdminDashboardPage.tsx",
+        "frontend/src/pages/admin/AdminDocumentManagementPage.tsx",
+        "frontend/src/pages/admin/AdminHierarchyManagementPage.tsx"
+      ],
+      "components": [
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "authorization@4.0.0"
+      ],
+      "testIds": [
+        "REQ-12"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-support-free-downloads-for-multiple-document-file-types-not-pdfs-only-while-keeping-in-browser-viewing-specifically-for-pdfs",
+      "featureTitle": "Support free downloads for multiple document/file types (not PDFs only), while keeping in-browser viewing specifically for PDFs.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/documents/DocumentDownloadButton.tsx",
+        "frontend/src/components/documents/DocumentViewer.tsx",
+        "frontend/src/lib/fileUpload.ts",
+        "frontend/src/pages/ChapterDocumentsPage.tsx",
+        "frontend/src/pages/DocumentDetailPage.tsx",
+        "frontend/src/pages/PdfDetailPage.tsx",
+        "frontend/src/pages/admin/AdminDocumentManagementPage.tsx"
+      ],
+      "components": [
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "authorization@4.0.0"
+      ],
+      "testIds": [
+        "REQ-13"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-a-public-contact-section-page-for-junior-pdf-hub-that-displays-a-phone-number-and-an-email-address-provided-for-the-project-and-make-it-reachable-from-the-header-navigation",
+      "featureTitle": "Add a public Contact section/page for Junior PDF Hub that displays a phone number and an email address provided for the project (and make it reachable from the header/navigation).",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/BrandHeader.tsx",
+        "frontend/src/config/contact.ts",
+        "frontend/src/pages/ContactPage.tsx"
+      ],
+      "components": [
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "authorization@4.0.0"
+      ],
+      "testIds": [
+        "REQ-14"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-update-branding-user-facing-text-to-reflect-the-product-name-junior-pdf-hub-consistently-across-the-header-home-page-hero-and-documentation-replacing-edulibrary-where-shown",
+      "featureTitle": "Update branding/user-facing text to reflect the product name “Junior PDF Hub” consistently across the header, home page hero, and documentation (replacing “EduLibrary” where shown).",
+      "files": [
+        "frontend/README.md",
+        "frontend/src/App.tsx",
+        "frontend/src/components/BrandHeader.tsx",
+        "frontend/src/pages/HomePage.tsx"
+      ],
+      "components": [
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "authorization@4.0.0"
+      ],
+      "testIds": [
+        "REQ-15"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

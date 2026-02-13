@@ -1,0 +1,132 @@
+{
+  "kind": "build_request",
+  "title": "Extend Junior PDF Hub with class→subject→chapter hierarchy, owner-only admin, multi-file support, contact info, and upgrade-safe storage",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-10",
+      "text": "Persist categories and uploaded file metadata/blobs across canister upgrades by adding stable storage to the Motoko backend, including an upgrade path that preserves existing data.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-User-build-now"
+        ],
+        "quotes": [
+          "build now"
+        ]
+      },
+      "acceptanceCriteria": [
+        "After uploading categories and documents, a canister upgrade does not erase existing categories/documents.",
+        "If state schema changes are required, a conditional backend/migration.mo is added and successfully migrates existing on-chain state.",
+        "No additional backend services are introduced; all logic remains in backend/main.mo (single-actor architecture)."
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "text": "Add a content hierarchy of Class (5–10) → Subject → Chapter, and organize uploaded documents under chapters for browsing (instead of the current single flat category list).",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-User-build-now"
+        ],
+        "quotes": [
+          "build now"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend exposes query and update methods to list Classes, Subjects for a Class, Chapters for a Subject, and Documents for a Chapter.",
+        "Frontend navigation supports browsing: select Class → select Subject → select Chapter → view documents list.",
+        "Existing category-only pages are either replaced or clearly redirected so the primary information architecture is Class/Subject/Chapter."
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "text": "Implement an owner-only admin/dashboard experience gated by Internet Identity, allowing the owner to create/manage Class/Subject/Chapter metadata and upload/manage documents (including selecting class/subject/chapter/title/file).",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-User-2-free-version"
+        ],
+        "quotes": [
+          "you selected option 2, the free version of Junior PDF Hub with no payments."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Unauthenticated/anonymous users can browse and download public documents but cannot access admin actions (create/rename/delete hierarchy items, upload, delete).",
+        "Authenticated but non-owner identities cannot perform admin actions (UI blocks access and backend enforces authorization).",
+        "Admin UI includes CRUD controls for Class/Subject/Chapter and an upload form that requires choosing Class/Subject/Chapter plus document title and file.",
+        "Backend authorization is enforced regardless of frontend UI (direct calls from non-owner principals are rejected)."
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "text": "Support free downloads for multiple document/file types (not PDFs only), while keeping in-browser viewing specifically for PDFs.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-User-build-now"
+        ],
+        "quotes": [
+          "build now"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Upload flow accepts common learning-material file types (at minimum: PDF plus at least one non-PDF type such as ZIP) and stores original filename and MIME type/extension in metadata.",
+        "Document listing and detail views show file type and provide a download button for all supported files.",
+        "PDF detail view continues to embed an in-browser PDF viewer; non-PDF files do not attempt to render in the PDF iframe (download-only UX)."
+      ]
+    },
+    {
+      "id": "REQ-14",
+      "text": "Add a public Contact section/page for Junior PDF Hub that displays a phone number and an email address provided for the project (and make it reachable from the header/navigation).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-User-build-now"
+        ],
+        "quotes": [
+          "build now"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A Contact page/section exists with English user-facing text and clearly shows phone number and email address.",
+        "Contact page is accessible from the main navigation (desktop and mobile).",
+        "If phone/email values are not yet configured, the UI includes placeholders and a single obvious place (e.g., a small config file) where a developer can set them without editing immutable hook files."
+      ]
+    },
+    {
+      "id": "REQ-15",
+      "text": "Update branding/user-facing text to reflect the product name “Junior PDF Hub” consistently across the header, home page hero, and documentation (replacing “EduLibrary” where shown).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-User-2-free-version"
+        ],
+        "quotes": [
+          "free version of Junior PDF Hub"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Header brand text and home page hero copy use “Junior PDF Hub”.",
+        "README (frontend/README.md) references “Junior PDF Hub” where describing the app.",
+        "No user-facing text mentions payments/Stripe in this free version."
+      ]
+    }
+  ],
+  "constraints": [
+    "Backend must remain a single Motoko actor in backend/main.mo; do not introduce additional backend services.",
+    "Only Internet Identity authentication is allowed; no Google OAuth, email/phone login, or third-party auth providers.",
+    "No payments or Stripe flows in this build (free version).",
+    "Do not edit files under frontend/src/components/ui or any immutable paths listed in SYSTEM_CONTEXT.",
+    "Generated images must be served as static assets from frontend/public/assets/generated (not via backend)."
+  ],
+  "nonGoals": [
+    "Implementing Stripe/Razorpay/UPI payments, subscriptions, refunds, or DRM/watermarking.",
+    "Adding external databases/storage (Firebase, Postgres, etc.) or Node/Express services.",
+    "Sending email receipts or integrating WhatsApp messaging APIs."
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  }
+}

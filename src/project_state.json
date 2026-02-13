@@ -1,0 +1,172 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 5,
+  "summary": "Free version of “Junior PDF Hub”: an education website for classes 5–10 with subjects and chapters, where the owner uploads documents and users can browse and download files for free; built with React + TypeScript + Tailwind frontend and a Motoko backend on the Internet Computer, using Internet Identity for owner access.",
+  "architectural_notes": [
+    "Scope decision: build the free version of Junior PDF Hub (no payments).",
+    "Access control: uploads restricted to the owner via Internet Identity; public users can browse and download.",
+    "Content model expands from categories to Class→Subject→Chapter hierarchy."
+  ],
+  "known_issues": [
+    "Previous attempts to build with payments (Stripe option) failed to implement; proceed with simplified free version build."
+  ],
+  "isFixRequest": false,
+  "existing_features": [
+    {
+      "id": "feature-create-a-public-education-website-ui-that-lets-users-browse-pdf-learning-materials-organized-by-category-including-a-home-page-category-list-and-a-document-listing-per-category",
+      "title": "Create a public education website UI that lets users browse PDF learning materials organized by category, including a home page, category list, and a document listing per category.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-category-management-users-can-create-a-category-with-a-proper-name-non-empty-trimmed-unique-case-insensitively-rename-a-category-and-delete-a-category-with-clear-handling-for-pdfs-already-in-the-category",
+      "title": "Implement category management: users can create a category with a proper name (non-empty, trimmed, unique case-insensitively), rename a category, and delete a category (with clear handling for PDFs already in the category).",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-pdf-upload-flow-users-can-select-a-category-provide-a-pdf-title-upload-a-pdf-file-and-see-upload-progress-and-success-failure-feedback",
+      "title": "Implement PDF upload flow: users can select a category, provide a PDF title, upload a PDF file, and see upload progress and success/failure feedback.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-pdf-viewing-experience-allow-users-to-open-a-pdf-in-the-browser-embedded-viewer-and-download-the-file",
+      "title": "Add a PDF viewing experience: allow users to open a PDF in the browser (embedded viewer) and download the file.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-basic-search-and-sorting-for-pdfs-within-a-category-search-by-title-sort-by-newest-oldest",
+      "title": "Add basic search and sorting for PDFs within a category (search by title; sort by newest/oldest).",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-provide-a-coherent-visual-theme-for-the-education-website-distinct-colors-typography-layout-and-apply-it-consistently-across-pages-using-the-existing-tailwind-shadcn-component-system",
+      "title": "Provide a coherent visual theme for the education website (distinct colors, typography, layout) and apply it consistently across pages using the existing Tailwind/Shadcn component system.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-make-the-app-ready-to-go-live-on-the-internet-computer-by-including-clear-deployment-ready-configuration-and-a-short-how-to-deploy-section-in-project-documentation-for-running-locally-and-deploying-to-ic-with-dfx",
+      "title": "Make the app ready to go live on the Internet Computer by including clear deployment-ready configuration and a short 'How to deploy' section in project documentation for running locally and deploying to IC with dfx.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-generated-static-image-assets-for-branding-logo-simple-hero-illustration-and-render-them-in-the-ui-from-frontend-public-assets-generated-no-backend-image-serving",
+      "title": "Add generated static image assets for branding (logo + simple hero illustration) and render them in the UI from frontend/public/assets/generated (no backend image serving).",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-content-hierarchy-of-class-5-10-subject-chapter-and-organize-uploaded-documents-under-chapters-for-browsing-instead-of-the-current-single-flat-category-list",
+      "title": "Add a content hierarchy of Class (5–10) → Subject → Chapter, and organize uploaded documents under chapters for browsing (instead of the current single flat category list).",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-an-owner-only-admin-dashboard-experience-gated-by-internet-identity-allowing-the-owner-to-create-manage-class-subject-chapter-metadata-and-upload-manage-documents-including-selecting-class-subject-chapter-title-file",
+      "title": "Implement an owner-only admin/dashboard experience gated by Internet Identity, allowing the owner to create/manage Class/Subject/Chapter metadata and upload/manage documents (including selecting class/subject/chapter/title/file).",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-support-free-downloads-for-multiple-document-file-types-not-pdfs-only-while-keeping-in-browser-viewing-specifically-for-pdfs",
+      "title": "Support free downloads for multiple document/file types (not PDFs only), while keeping in-browser viewing specifically for PDFs.",
+      "reqIds": [
+        "REQ-13"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-public-contact-section-page-for-junior-pdf-hub-that-displays-a-phone-number-and-an-email-address-provided-for-the-project-and-make-it-reachable-from-the-header-navigation",
+      "title": "Add a public Contact section/page for Junior PDF Hub that displays a phone number and an email address provided for the project (and make it reachable from the header/navigation).",
+      "reqIds": [
+        "REQ-14"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-branding-user-facing-text-to-reflect-the-product-name-junior-pdf-hub-consistently-across-the-header-home-page-hero-and-documentation-replacing-edulibrary-where-shown",
+      "title": "Update branding/user-facing text to reflect the product name “Junior PDF Hub” consistently across the header, home page hero, and documentation (replacing “EduLibrary” where shown).",
+      "reqIds": [
+        "REQ-15"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Build an education website that allows uploading PDF files and organizing them under properly named categories, then deploy it live.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Persist PDFs and metadata in the Motoko backend (single-actor) with stable storage so uploaded PDFs, categories, and metadata remain after canister upgrades.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Add content hierarchy for Class (5–10) → Subject → Chapter, and organize documents under chapters for browsing.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Owner-only admin/dashboard to upload and manage files and metadata (class/subject/chapter/title/file), using Internet Identity for owner access control.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-8",
+      "summary": "Support downloads for multiple document/file types (not PDFs only) in the free version.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-9",
+      "summary": "Add public Contact section showing the provided phone number and email address for Junior PDF Hub.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-10",
+      "summary": "Persist categories and uploaded file metadata/blobs across canister upgrades by adding stable storage to the Motoko backend, including an upgrade path that preserves existing data.",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Junior PDF Hub",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

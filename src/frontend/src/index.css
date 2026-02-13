@@ -1,0 +1,88 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        --radius: 0.625rem;
+        
+        /* Warm education theme - Light mode */
+        --background: 0.98 0.01 45;
+        --foreground: 0.25 0.02 30;
+        --card: 1 0 0;
+        --card-foreground: 0.25 0.02 30;
+        --popover: 1 0 0;
+        --popover-foreground: 0.25 0.02 30;
+        
+        /* Primary: Warm amber/orange for education */
+        --primary: 0.65 0.18 45;
+        --primary-foreground: 0.98 0.01 45;
+        
+        /* Secondary: Soft teal for contrast */
+        --secondary: 0.88 0.08 180;
+        --secondary-foreground: 0.25 0.02 30;
+        
+        --muted: 0.95 0.01 45;
+        --muted-foreground: 0.55 0.02 30;
+        
+        /* Accent: Warm coral */
+        --accent: 0.75 0.15 25;
+        --accent-foreground: 0.98 0.01 45;
+        
+        --destructive: 0.577 0.245 27.325;
+        --destructive-foreground: 0.985 0 0;
+        
+        --border: 0.90 0.01 45;
+        --input: 0.90 0.01 45;
+        --ring: 0.65 0.18 45;
+        
+        --chart-1: 0.65 0.18 45;
+        --chart-2: 0.70 0.15 180;
+        --chart-3: 0.75 0.15 25;
+        --chart-4: 0.60 0.20 120;
+        --chart-5: 0.55 0.18 280;
+    }
+
+    .dark {
+        --background: 0.18 0.02 30;
+        --foreground: 0.95 0.01 45;
+        --card: 0.22 0.02 30;
+        --card-foreground: 0.95 0.01 45;
+        --popover: 0.20 0.02 30;
+        --popover-foreground: 0.95 0.01 45;
+        
+        /* Primary: Brighter amber for dark mode */
+        --primary: 0.75 0.20 45;
+        --primary-foreground: 0.18 0.02 30;
+        
+        --secondary: 0.30 0.03 180;
+        --secondary-foreground: 0.95 0.01 45;
+        
+        --muted: 0.28 0.02 30;
+        --muted-foreground: 0.65 0.02 45;
+        
+        --accent: 0.45 0.08 25;
+        --accent-foreground: 0.95 0.01 45;
+        
+        --destructive: 0.60 0.22 27;
+        --destructive-foreground: 0.95 0.01 45;
+        
+        --border: 0.30 0.02 30;
+        --input: 0.30 0.02 30;
+        --ring: 0.75 0.20 45;
+        
+        --chart-1: 0.75 0.20 45;
+        --chart-2: 0.65 0.18 180;
+        --chart-3: 0.70 0.18 25;
+        --chart-4: 0.60 0.20 120;
+        --chart-5: 0.55 0.18 280;
+    }
+
+    * {
+        @apply border-border;
+    }
+    body {
+        @apply bg-background text-foreground;
+        font-feature-settings: "rlig" 1, "calt" 1;
+    }
+}

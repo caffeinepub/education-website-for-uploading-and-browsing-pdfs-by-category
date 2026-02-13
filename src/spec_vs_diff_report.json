@@ -1,0 +1,75 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-13T17:25:49.091Z",
+  "summary": "Diff implements the new Class→Subject→Chapter browse flow, adds admin pages guarded by Internet Identity + backend authorization, supports multi-file downloads with PDF-only in-browser viewing, adds a Contact page with configurable phone/email, updates branding to “Junior PDF Hub”, and introduces a Motoko migration module intended to preserve state across upgrades. However, the admin experience does not clearly include full CRUD (rename/delete) for hierarchy items as required, and several unrequested features/flows (user profiles and secret-token-based access-control initialization) were added.",
+  "missing_requirements": [
+    {
+      "id": "REQ-12",
+      "requirement": "Admin UI includes CRUD controls for Class/Subject/Chapter (create/rename/delete) and backend enforces these admin actions.",
+      "reason": "The added admin hierarchy management page shows create flows for class/subject/chapter, but there is no evidence of rename or delete controls for hierarchy items in the diff summary. Similarly, backend/main.mo evidence shows createClass/createSubject/createChapter but no visible rename/delete methods for these entities in the provided truncated excerpt.",
+      "evidence": [
+        "frontend/src/pages/admin/AdminHierarchyManagementPage.tsx",
+        "backend/main.mo"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "User profile setup (prompting authenticated users to enter a name, storing user profiles on backend).",
+      "reason": "Not requested in REQ-10..REQ-15; requirements focus on hierarchy, admin gating, file support, contact page, and branding.",
+      "evidence": [
+        "frontend/src/components/auth/UserProfileSetup.tsx",
+        "backend/main.mo",
+        "frontend/src/hooks/useQueries.ts"
+      ]
+    },
+    {
+      "description": "Secret-token-based access control initialization via URL parameter (caffeineAdminToken) and session parameter utilities.",
+      "reason": "BuildRequest specifies owner-only admin gated by Internet Identity; adding a separate secret-token initialization flow is not requested and may conflict with the intended owner-only model.",
+      "evidence": [
+        "frontend/src/hooks/useActor.ts",
+        "frontend/src/utils/urlParams.ts"
+      ]
+    }
+  ],
+  "confidence": 0.74,
+  "changed_files": [
+    "backend/main.mo",
+    "backend/migration.mo",
+    "frontend-file-summaries.txt",
+    "frontend/README.md",
+    "frontend/src/App.tsx",
+    "frontend/src/components/BrandHeader.tsx",
+    "frontend/src/components/auth/LoginButton.tsx",
+    "frontend/src/components/auth/UserProfileSetup.tsx",
+    "frontend/src/components/documents/DocumentDownloadButton.tsx",
+    "frontend/src/components/documents/DocumentViewer.tsx",
+    "frontend/src/components/pdfs/PdfDownloadButton.tsx",
+    "frontend/src/components/pdfs/PdfUploadForm.tsx",
+    "frontend/src/config/contact.ts",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useAdminGuard.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/lib/fileUpload.ts",
+    "frontend/src/lib/pdfUpload.ts",
+    "frontend/src/pages/BrowseChaptersPage.tsx",
+    "frontend/src/pages/BrowseClassesPage.tsx",
+    "frontend/src/pages/BrowseSubjectsPage.tsx",
+    "frontend/src/pages/CategoriesPage.tsx",
+    "frontend/src/pages/CategoriesRedirectPage.tsx",
+    "frontend/src/pages/CategoryDetailPage.tsx",
+    "frontend/src/pages/CategoryManagementPage.tsx",
+    "frontend/src/pages/ChapterDocumentsPage.tsx",
+    "frontend/src/pages/ContactPage.tsx",
+    "frontend/src/pages/DocumentDetailPage.tsx",
+    "frontend/src/pages/HomePage.tsx",
+    "frontend/src/pages/PdfDetailPage.tsx",
+    "frontend/src/pages/UploadPdfPage.tsx",
+    "frontend/src/pages/admin/AdminDashboardPage.tsx",
+    "frontend/src/pages/admin/AdminDocumentManagementPage.tsx",
+    "frontend/src/pages/admin/AdminHierarchyManagementPage.tsx",
+    "frontend/src/utils/urlParams.ts",
+    "project_state.json"
+  ]
+}

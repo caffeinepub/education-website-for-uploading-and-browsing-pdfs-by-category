@@ -1,0 +1,235 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Junior PDF Hub: hierarchical browsing, owner-only admin, multi-file documents, contact page, and branding updates (frontend-only)",
+  "requirements": [
+    {
+      "id": "REQ-11",
+      "summary": "Replace flat categories browsing with Class → Subject → Chapter hierarchy navigation and document browsing",
+      "acceptanceCriteria": [
+        "Frontend navigation supports browsing: select Class → select Subject → select Chapter → view documents list.",
+        "Existing category-only pages are either replaced or clearly redirected so the primary information architecture is Class/Subject/Chapter."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useQueries.ts",
+          "operation": "modify",
+          "description": "Replace category/PDF React Query hooks with hierarchy browsing hooks that call backend capabilities from frontend/src/backend.d.ts: getClasses(), getSubjectsByClass(), getChaptersBySubject(), getDocumentsByChapter(). Ensure query keys include selected ids so navigation is responsive."
+        },
+        {
+          "path": "frontend/src/pages/BrowseClassesPage.tsx",
+          "operation": "create",
+          "description": "Create a public browsing page to list Classes (5–10) and navigate into a selected Class. Use shadcn-ui Card/Button patterns already used elsewhere. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/BrowseSubjectsPage.tsx",
+          "operation": "create",
+          "description": "Create a public browsing page that lists Subjects for a selected Class and navigates into a selected Subject. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/BrowseChaptersPage.tsx",
+          "operation": "create",
+          "description": "Create a public browsing page that lists Chapters for a selected Subject and navigates into a selected Chapter. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/ChapterDocumentsPage.tsx",
+          "operation": "create",
+          "description": "Create a public chapter documents page that lists documents for a chapter (title + file type) and navigates to a document detail view. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/CategoriesPage.tsx",
+          "operation": "modify",
+          "description": "Convert the existing CategoriesPage into a redirect/notice page that forwards users to the new hierarchy browse entry, so old links do not become dead ends (clear redirection to the primary Class/Subject/Chapter IA)."
+        },
+        {
+          "path": "frontend/src/pages/CategoryDetailPage.tsx",
+          "operation": "modify",
+          "description": "Convert the existing CategoryDetailPage into a redirect/notice page that forwards users to the new hierarchy browse entry, or a helpful message explaining the new organization."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire new public browse routes into the TanStack Router (classes → subjects → chapters → documents list + document detail route) and update the main Browse link target accordingly. Keep legacy /categories routes registered but mapped to redirect pages to satisfy the redirect requirement."
+        },
+        {
+          "path": "frontend/src/components/BrandHeader.tsx",
+          "operation": "modify",
+          "description": "Update navigation items so the primary public 'Browse' link points to the new hierarchy browse entry route, not /categories. Keep public browsing accessible without requiring login. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "summary": "Add an owner-only admin/dashboard gated by Internet Identity for managing hierarchy metadata and uploading/managing documents",
+      "acceptanceCriteria": [
+        "Unauthenticated/anonymous users can browse and download public documents but cannot access admin actions (create/rename/delete hierarchy items, upload, delete).",
+        "Authenticated but non-owner identities cannot perform admin actions (UI blocks access and backend enforces authorization).",
+        "Admin UI includes CRUD controls for Class/Subject/Chapter and an upload form that requires choosing Class/Subject/Chapter plus document title and file."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useAdminGuard.ts",
+          "operation": "create",
+          "description": "Create a small hook that uses useInternetIdentity + useActor + actor.isCallerAdmin() to determine admin access (and loading/error states). Use the selected 'authorization' component behavior to support role-gated UI with Internet Identity. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/admin/AdminDashboardPage.tsx",
+          "operation": "create",
+          "description": "Create an Admin Dashboard page that is only usable when authenticated and admin. Show clear Access Denied UI otherwise (anonymous and non-owner). Provide navigation to hierarchy management and document upload/management. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/admin/AdminHierarchyManagementPage.tsx",
+          "operation": "create",
+          "description": "Create admin UI for creating/managing Class/Subject/Chapter metadata (create/delete at minimum, optionally rename if supported by backend later). Use shadcn-ui dialogs/inputs/buttons consistent with existing management pages. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/admin/AdminDocumentManagementPage.tsx",
+          "operation": "create",
+          "description": "Create admin UI for uploading documents (requires selecting Class → Subject → Chapter, title, file) and for deleting documents. Use the selected 'blob-storage' ExternalBlob class for upload progress and direct URL handling on the frontend. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useQueries.ts",
+          "operation": "modify",
+          "description": "Add admin mutations calling backend capabilities from frontend/src/backend.d.ts for createClass/createSubject/createChapter/uploadDocument/deleteDocument, and admin queries for isCallerAdmin/getCallerUserRole if needed for UI. For blob upload, use blob-storage's ExternalBlob.withUploadProgress for progress tracking. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/auth/LoginButton.tsx",
+          "operation": "create",
+          "description": "Add a reusable Login/Logout button using useInternetIdentity, clearing React Query cache on logout as recommended by the selected 'authorization' component. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/BrandHeader.tsx",
+          "operation": "modify",
+          "description": "Add a header action to reach Admin (or sign in) without exposing admin actions to guests; include LoginButton and an Admin link that is only visible/enabled when isAdmin is true. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/UploadPdfPage.tsx",
+          "operation": "modify",
+          "description": "Remove/repurpose the public Upload PDF page to avoid offering admin upload actions to anonymous users. Either redirect to the Admin dashboard or show a message explaining uploads are admin-only."
+        },
+        {
+          "path": "frontend/src/pages/CategoryManagementPage.tsx",
+          "operation": "modify",
+          "description": "Remove/repurpose the old Manage Categories page (now obsolete) into a redirect/notice to the Admin dashboard hierarchy management, preventing non-admin access to management actions."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Register admin routes (e.g., /admin, /admin/hierarchy, /admin/documents) and ensure they render guarded admin pages that block anonymous and non-owner users at the UI layer."
+        }
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "summary": "Support multi-file downloads for documents while keeping in-browser viewing only for PDFs",
+      "acceptanceCriteria": [
+        "Document listing and detail views show file type and provide a download button for all supported files.",
+        "PDF detail view continues to embed an in-browser PDF viewer; non-PDF files do not attempt to render in the PDF iframe (download-only UX)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/documents/DocumentDownloadButton.tsx",
+          "operation": "create",
+          "description": "Create a generic download button that downloads bytes from an ExternalBlob and uses the document's fileType to set Blob MIME type and filename extension when possible. Use patterns from the existing PdfDownloadButton. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/documents/DocumentViewer.tsx",
+          "operation": "create",
+          "description": "Create a viewer component that embeds PdfViewer only when fileType indicates PDF; otherwise show a download-only panel (no iframe). Reuse existing PdfViewer for PDFs. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/DocumentDetailPage.tsx",
+          "operation": "create",
+          "description": "Create a document detail page that shows title, file type, and provides download for all files; embeds in-browser viewer only for PDFs. Data should be resolved by listing documents in the selected chapter and finding the selected document by id. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/ChapterDocumentsPage.tsx",
+          "operation": "modify",
+          "description": "Update chapter document listing UI to show each document's fileType and link to the new DocumentDetailPage rather than the old PDF-only route."
+        },
+        {
+          "path": "frontend/src/pages/PdfDetailPage.tsx",
+          "operation": "modify",
+          "description": "Deprecate/redirect the PDF-only detail page to the new document detail route (or keep it as a thin wrapper around DocumentDetailPage for backwards compatibility with old links)."
+        },
+        {
+          "path": "frontend/src/lib/fileUpload.ts",
+          "operation": "create",
+          "description": "Add file validation + read-as-bytes helpers for multiple file types (at minimum PDF plus at least one non-PDF type such as ZIP), including size constraints consistent with current behavior."
+        },
+        {
+          "path": "frontend/src/pages/admin/AdminDocumentManagementPage.tsx",
+          "operation": "modify",
+          "description": "Update admin upload form to accept multiple document/file types (not PDFs only), capture and submit the original file type (MIME/extension string) to backend uploadDocument, and still allow upload progress via blob-storage ExternalBlob.withUploadProgress. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire the new public DocumentDetailPage route into the router so it is reachable from chapter documents lists."
+        }
+      ]
+    },
+    {
+      "id": "REQ-14",
+      "summary": "Add a public Contact page with phone/email and link it from the main navigation",
+      "acceptanceCriteria": [
+        "A Contact page/section exists with English user-facing text and clearly shows phone number and email address.",
+        "Contact page is accessible from the main navigation (desktop and mobile).",
+        "If phone/email values are not yet configured, the UI includes placeholders and a single obvious place (e.g., a small config file) where a developer can set them without editing immutable hook files."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/config/contact.ts",
+          "operation": "create",
+          "description": "Create a small config module exporting contactPhone and contactEmail placeholders (single obvious place to update values)."
+        },
+        {
+          "path": "frontend/src/pages/ContactPage.tsx",
+          "operation": "create",
+          "description": "Create a public Contact page that reads values from frontend/src/config/contact.ts and displays phone + email with English text; if unset, show clear placeholders."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Register the Contact route so the page is navigable."
+        },
+        {
+          "path": "frontend/src/components/BrandHeader.tsx",
+          "operation": "modify",
+          "description": "Add a Contact navigation item for both desktop and mobile menus. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-15",
+      "summary": "Update branding and user-facing copy to consistently use “Junior PDF Hub” and remove payment references",
+      "acceptanceCriteria": [
+        "Header brand text and home page hero copy use “Junior PDF Hub”.",
+        "README (frontend/README.md) references “Junior PDF Hub” where describing the app.",
+        "No user-facing text mentions payments/Stripe in this free version."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/BrandHeader.tsx",
+          "operation": "modify",
+          "description": "Update brand text from EduLibrary to Junior PDF Hub and update logo alt text accordingly while keeping the existing generated asset path frontend/public/assets/generated/edu-logo.dim_512x512.png. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/HomePage.tsx",
+          "operation": "modify",
+          "description": "Update hero and feature copy to consistently say Junior PDF Hub (replace EduLibrary mentions) while keeping the existing generated asset path frontend/public/assets/generated/edu-hero.dim_1600x900.png."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Update footer text from EduLibrary to Junior PDF Hub and ensure no payment/Stripe references appear in layout UI."
+        },
+        {
+          "path": "frontend/README.md",
+          "operation": "modify",
+          "description": "Update README branding and description to Junior PDF Hub, update feature list to reflect the new Class/Subject/Chapter browsing and admin-only uploads, and ensure there are no payment/Stripe references."
+        }
+      ]
+    }
+  ]
+}
